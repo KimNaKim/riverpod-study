@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_blog/_core/constants/size.dart';
-import 'package:flutter_blog/_core/utils/validator_util.dart';
 import 'package:flutter_blog/ui/widgets/custom_auth_text_form_field.dart';
 import 'package:flutter_blog/ui/widgets/custom_elavated_button.dart';
 
@@ -21,21 +20,21 @@ class JoinForm extends StatelessWidget {
           CustomAuthTextFormField(
             text: "Username",
             obscureText: false,
-            funValidator: validateUsername(),
+            //funValidator: validateUsername(),
             controller: _username,
           ),
           const SizedBox(height: mediumGap),
           CustomAuthTextFormField(
             text: "Email",
             obscureText: false,
-            funValidator: validateEmail(),
+            //funValidator: validateEmail(),
             controller: _email,
           ),
           const SizedBox(height: mediumGap),
           CustomAuthTextFormField(
             text: "Password",
             obscureText: true,
-            funValidator: validatePassword(),
+            //funValidator: validatePassword(),
             controller: _password,
           ),
           const SizedBox(height: largeGap),
