@@ -1,7 +1,10 @@
 // 1. 창고데이터
+import 'package:flutter/material.dart';
+import 'package:flutter_blog/_core/constants/move.dart';
 import 'package:flutter_blog/_core/utils/my_device.dart';
 import 'package:flutter_blog/_core/utils/my_http.dart';
 import 'package:flutter_blog/data/repository/user_repository.dart';
+import 'package:flutter_blog/main.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 class SessionUser {
@@ -23,7 +26,7 @@ class SessionUser {
 
 // 2. 창고
 class SessionGVM extends Notifier<SessionUser>{
-
+  final mContext = navigatorKey.currentContext;
   UserRepository userRepository = UserRepository.instance;  //싱글톤, 의존성 주입
 
   //notifier이기에 build메서드 필수
@@ -48,6 +51,26 @@ class SessionGVM extends Notifier<SessionUser>{
     await secureStorage.delete(key: "accessToken");
 
     dio.options.headers["Authorization"] = "";
+  }
+
+  Future<void> autoLogin() async {
+    // 1. 디바이스 토큰이 있는걸 가져오기
+    String? accessToken = await secureStorage.read(key: "accessToken");
+
+    // 2. user_repository -> autoLogin
+    if(accessToken != null){
+      final response = await userRepository.autoLogin(accessToken);
+      if(response["success"]){
+        // 상태갱신
+        state = SessionUser.fromMap(response["response"]);
+        // dio 세팅
+        dio.options.headers["Authorization"] = accessToken;
+        // 화면이동 - 비즈니스 책임 위배. 그렇지만 코드는 쉬움
+        Navigator.pushNamed(mContext!, Move.postListPage);
+      }
+    }
+    
+    print("gvm에서 전달받은 토큰 : ${dio.options.headers['Authorization']}");
   }
 
 }

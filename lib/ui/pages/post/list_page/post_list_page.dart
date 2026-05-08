@@ -12,7 +12,7 @@ class PostListPage extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final SessionUser sessionUser = ref.read(sessionProvider);
+    final SessionUser sessionUser = ref.watch(sessionProvider);
     
     return Scaffold(
       key: scaffoldKey,

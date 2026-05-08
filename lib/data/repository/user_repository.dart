@@ -26,4 +26,19 @@ class UserRepository {
     print(responseData.data);
     return Map<String, dynamic>.from(responseData.data);
   }
+
+  //자동로그인
+  //Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzUxMiJ9.eyJpbWdVcmwiOiIvaW1hZ2VzLzEucG5nIiwic3ViIjoibWV0YWNvZGluZyIsImlkIjoxLCJleHAiOjE3NzgzNzI2MTAsInVzZXJuYW1lIjoic3NhciJ9.qYS7Mp65e2B5YXR-yNA25HDKEEx6IgeL5d6uJRdfD5Ga5UGoBCYW6TF2W5mf_s_-XT8JQXLIPeS0lRK72PgmQw
+  Future<Map<String, dynamic>> autoLogin(String accessToken) async {
+    //dio 통신을 위한 map 변환하기
+    final responseData = await dio.post("/auto/login", 
+      options: Options(
+        headers: {
+          'Authorization': '${accessToken}',
+        },
+      ),
+    );
+    print(responseData.data);
+    return Map<String, dynamic>.from(responseData.data);
+  }
 }
