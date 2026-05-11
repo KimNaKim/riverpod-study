@@ -16,7 +16,7 @@ class SessionUser {
 
   SessionUser({this.id, this.username, this.imgUrl, this.accessToken, this.isLogin=false});
   //이름있는 생성자
-  SessionUser.fromMap(dynamic m) :
+  SessionUser.fromMap(Map<String, dynamic> m) :
     id=m["id"],
     username = m["username"],
     imgUrl = m["imgUrl"],
@@ -56,21 +56,26 @@ class SessionGVM extends Notifier<SessionUser>{
   Future<void> autoLogin() async {
     // 1. 디바이스 토큰이 있는걸 가져오기
     String? accessToken = await secureStorage.read(key: "accessToken");
+    print("autoLogin : ${accessToken}");
 
     // 2. user_repository -> autoLogin
-    if(accessToken != null){
+    if (accessToken != null) {
       final response = await userRepository.autoLogin(accessToken);
-      if(response["success"]){
+      print("response : ${response}");
+      if (response["success"]) {
+        print("자동 로그인 성공-----------------------");
+
         // 상태갱신
         state = SessionUser.fromMap(response["response"]);
+        state.accessToken = accessToken;
+
         // dio 세팅
-        dio.options.headers["Authorization"] = accessToken;
-        // 화면이동 - 비즈니스 책임 위배. 그렇지만 코드는 쉬움
-        Navigator.pushNamed(mContext!, Move.postListPage);
+        dio.options.headers["Authorization"] = state.accessToken;
+
+        // 화면이동 (비지니스 책임 위배!)
+        Navigator.popAndPushNamed(mContext!, Move.postListPage);
       }
     }
-    
-    print("gvm에서 전달받은 토큰 : ${dio.options.headers['Authorization']}");
   }
 
 }
